@@ -1,10 +1,8 @@
-use axum::{
-    extract::State,
-    response::Html,
-};
 use askama::Template;
-use crate::state::AppState;
+use axum::{extract::State, response::Html};
 use tracing::info;
+
+use crate::{error::AppError, state::AppState};
 
 #[derive(Template)]
 #[template(path = "hello.html")]
@@ -12,10 +10,15 @@ pub struct HelloTemplate {
     pub name: String,
 }
 
-pub async fn hello_handler(State(_state): State<AppState>) -> Html<String> {
+{% if use_sqlite -%}
+pub async fn hello_handler(State(state): State<AppState>) -> Result<Html<String>, AppError> {
+    info!(has_db = state.db.is_some(), "Handling hello request");
+{%- else -%}
+pub async fn hello_handler(State(_state): State<AppState>) -> Result<Html<String>, AppError> {
     info!("Handling hello request");
+{%- endif %}
     let template = HelloTemplate {
         name: "Axum User".to_string(),
     };
-    Html(template.render().unwrap())
+    Ok(Html(template.render()?))
 }

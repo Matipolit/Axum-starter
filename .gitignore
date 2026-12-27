@@ -1,2 +1,8 @@
 /target
+.env
+{%- if use_sqlite %}
 *.db
+*.db-wal
+*.db-shm
+*.db-journal
+{%- endif %}

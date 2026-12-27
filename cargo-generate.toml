@@ -1,0 +1,12 @@
+[template]
+cargo_generate_version = ">=0.18.0"
+exclude = ["templates/**"]
+ignore = ["Cargo.lock", "data.db", "target"]
+
+[placeholders.use_sqlite]
+type = "bool"
+prompt = "Include SQLite (sqlx)?"
+default = false
+
+[conditional."!use_sqlite"]
+ignore = ["migrations"]
