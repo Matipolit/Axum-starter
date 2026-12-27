@@ -1,7 +1,7 @@
 [template]
 cargo_generate_version = ">=0.18.0"
 exclude = ["templates/**"]
-ignore = ["Cargo.lock", "data.db", "target"]
+ignore = ["Cargo.lock", "README.md", "data.db", "target"]
 
 [placeholders.use_sqlite]
 type = "bool"
